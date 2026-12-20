@@ -13,21 +13,44 @@ Die ausgefüllten Ergebnisse gehören in den separaten Branch `experiment/knoten
 
 ## Lauf 1: OpenCode + GitHub Copilot
 
-- Implementierungsbranch:
-- Gemeinsamer Setup-Commit und ursprünglicher Anwendungscode-Commit:
-- Prompt-Datei und SHA-256:
-- Start, Ende und Zeitzone; berechnete Laufzeit; Unterbrechungen/Abbruch:
-- Betriebssystem, Node/npm, Harness-Version, Provider und Tarif:
-- Gewähltes Modell, tatsächlich angezeigtes Modell und gegebenenfalls Modellwechsel:
-- Modell-/Reasoning-Aufwandsgrad: eingestellter Wert oder `nicht verfügbar`:
-- Kontingent/Nutzung vor und nach dem Lauf, Limits und gegebenenfalls Kosten:
-- Menschliche Eingriffe: Anzahl, Zeitpunkte, Grund und geschätzte aktive Dauer; Berechtigungsfreigaben eingeschlossen:
-- Abschlussstatus, Agenten-Commit-ID(s) und geänderte Dateien:
-- Akzeptanzfälle 1–9: bestanden/fehlgeschlagen/nicht geprüft, jeweils mit Beleg:
-- Typecheck / Tests / Build: Befehle und tatsächliche Ergebnisse:
-- Menschliches Review und Mängel vor Nacharbeit:
-- Nacharbeit nach Erstbewertung: Art, aktive Zeit, durch wen und erneute Prüfungen:
-- Abweichungen vom Versuchsdesign und sonstige Beobachtungen:
+- Implementierungsbranch: `experiment/knotensuche-opencode`.
+- Gemeinsamer Setup-Commit `e36490da63fc2eb9244f8e801b0c0191dea4a6db`; ursprünglicher Anwendungscode `2c64fa3462e901629e86f5e0977032e8273e0a6e`.
+- Prompt: `docs/experiment/startprompt.md`, SHA-256 der Datei `D388BF18A829546F067DAD86E7D9D14E6C1AF6D2A3B94FA9568D747222D7D295`. Abgleich mit dem exportierten ersten User-Prompt der OpenCode-Sitzung: Text nach `trim()` gleich, aber nicht bytegleich; die abschließende neue Zeile der Datei ist in der Sitzung ein Leerzeichen. Für exakte Wiederholungen dieselbe Übergabemethode und dieses Verhalten prüfen und dokumentieren.
+- OpenCode-Sitzung `ses_d6be1efb6ffedep4EX8gufG4LG`: `busy` 20.12.2026 16:42:08, `idle` 16:54:53,850, jeweils Europe/Berlin; Differenz **12 min 45,85 s**. Quelle: Zeitfelder des OpenCode-Exports; keine unabhängig gestoppte Wanduhr. Unterbrechungen oder Wartezeiten sind aus diesen Feldern nicht sicher ersichtlich.
+- Windows, Node.js 24.13.0, npm 11.21.1; OpenCode 2.5.1; Provider GitHub Copilot. Der konkret abgerechnete GitHub-Tarif ist nicht unabhängig überprüft.
+- In den exportierten Assistant-Nachrichten durchgehend Modell `github-copilot/gpt-6.1-terra`, Variante/Aufwandsgrad `xhigh`, Agent `build`; kein Modellwechsel in diesen Nachrichten erkennbar.
+- Kontingent vor/nach Lauf und tatsächlich von GitHub abgerechnete Kosten: **nicht dokumentiert**. Aus einem technischen OpenCode-Kostenfeld allein lässt sich der tatsächliche Copilot-Verbrauch nicht verlässlich ableiten.
+- Die Sitzung enthält einen User-Prompt; über weitere menschliche Freigaben, Eingriffe oder deren aktive Dauer kann der Export allein keine vollständige Aussage treffen. Als bekannt keine weiteren Eingriffe behaupten: **nicht belegt**.
+- Agentenabschluss laut OpenCode erfolgreich. Implementierungscommit `82048a1a0f8db04bebfb0ac36b359abf0b010a47`, vor jeder hier beschriebenen Nacharbeit. Zehn Dateien: Such-UI, Toolbar-/Editor-Anbindung, Suchlogik, Übersetzungen, Viewport-Kommentar, zwei Testdateien und Vitest-Konfiguration.
+- Agentenbericht und unabhängige spätere Wiederholung durch Codex: `npm run typecheck` bestanden, `npm run test:run` **51 Dateien / 512 Tests** bestanden, `npm run build` bestanden. Bereits bestehende Build-Warnungen zu Browserslist, gemischtem Import und Bundlegröße wurden ausgegeben. Baseline: 501 Tests. Die Komponententests verwenden Canvas-Stubs; kein Nachweis echter Renderleistung.
+
+### Unabhängige Browserprüfung vor Nacharbeit
+
+Geprüft durch Codex per Computer Use im lokalen In-App-Browser unter `localhost:5173`, Windows, am vorhandenen Beispielnetz (6 Stellen, 2 Transitionen, 2 Operatoren). Dies ist **nicht** das im festen Akzeptanzplan geforderte vollständige Testnetz. Die Checks fanden nach Abschluss des Agentenlaufs statt; sie zählen nicht zur Laufzeit des Agenten. Kein PNML-/JSON-Dateivergleich durchgeführt.
+
+1. **Öffnen/Schließen – teilweise geprüft:** `Ctrl+F` öffnet die Suche und fokussiert das Suchfeld; der Button öffnet sie ebenfalls; `Escape` schließt sie. Kein macOS-Test. Browser-Suche wurde nicht separat technisch instrumentiert.
+2. **Andere Eingabefelder – nicht unabhängig manuell geprüft:** Im Agenten-Test automatisiert abgedeckt, jedoch keine vollständige Browserprüfung.
+3. **Treffer – teilweise geprüft:** `Start` findet eine Stelle; `Task` findet `Task A` und `Task B`; ein unbekannter Begriff zeigt `0 of 0 – No matching nodes`. Die festgelegten Invoice-/ID-, Reihenfolge- und Whitespace-Fälle wurden nicht vollständig manuell durchgeführt.
+4. **Gültigkeitsbereich – nicht unabhängig manuell geprüft:** Agenten-Tests decken das aktive Netz ab; kein manueller Test mit Unterprozess.
+5. **Navigation – teilweise geprüft:** Enter und Shift+Enter wechseln; rückwärts vom ersten zum letzten Treffer funktioniert; Anklicken eines Treffers wählt ihn aus. Nicht alle Teilfälle des festen Prüfplans manuell geprüft.
+6. **Sichtbarkeit – teilweise geprüft:** Bei 84 % Zoom und nach 90°-Drehung wurde ein angeklickter Treffer sichtbar zentriert; der Zoom blieb 84 %. Der Test nutzte nicht das vorgeschriebene explizit außerhalb liegende Testelement in verschiedenen Zoomstufen.
+7. **Aktualisierung – nicht unabhängig manuell geprüft.**
+8. **Qualität und Seiteneffekte – fehlgeschlagen / teilweise geprüft:** Zwei unten beschriebene UI-Fehler beobachtet. Deutsch/Englisch, Markierung und Dateistruktur wurden nicht vollständig unabhängig manuell geprüft.
+9. **Umfang – nicht unabhängig manuell geprüft:** Agenten-Komponententest mit 600 Knoten vorhanden; echte Browser-Reaktionsfähigkeit bei mindestens 500 Knoten nicht gemessen.
+
+### Feststellungen und Belege
+
+**F1 – Suche durch Werkzeugleiste verdeckt (visuell reproduziert).** Im Beispielnetz `Ctrl+F` drücken und `Task` eingeben. Die Suche liefert `Task A` und `Task B` und wählt den ersten Treffer; die schwebende Ansichts-/Zoom-Werkzeugleiste liegt jedoch über der Suchzeile und dem oberen Teil der Ergebnisliste. Dadurch ist insbesondere der eingegebene Suchbegriff schwer bzw. nicht lesbar und die Bedienbarkeit eingeschränkt. Beleg: [Screenshot vor Nacharbeit](belege/suche-overlay-vor-nacharbeit.jpg). Einordnung: Layout-/Usability-Mangel; die Suchfunktion selbst antwortete in diesem Beispiel.
+
+**F2 – Escape-Konflikt mit Einstellungen (reproduziert).** Knotensuche öffnen, Einstellungen öffnen, innerhalb des Einstellungsdialogs `Escape` drücken: Die Suche im Hintergrund schließt sich; der Einstellungsdialog bleibt offen. Der globale Capture-Listener in `src/components/editor/NodeSearch.vue` fängt Escape ab, bevor der Dialog es verarbeiten kann. Einordnung: Beeinträchtigung bestehender Tastaturbedienung. Kein Screenshot dazu gesichert.
+
+### Nacharbeit
+
+Der ursprüngliche Implementierungscommit `82048a1` und diese Erstbewertung bleiben unverändert. Eine gesonderte Nachricht an OpenCode über F1 wird erst **nach** dem Dokumentationscommit gesendet und ist als zusätzlicher Eingriff/Nacharbeit zu werten, nicht als Bestandteil des ersten Laufes. Ergebnisse einer späteren Änderung und erneute Prüfungen separat nachtragen. F2 wurde ebenfalls dokumentiert; ob und wann es behoben wird, ist gesondert zu erfassen.
+
+Geplante gesonderte Nachricht an OpenCode, einmaliger zusätzlicher Modellaufruf nach dieser Dokumentation:
+
+> Bei der Browserprüfung von Commit 82048a1 wurde ein Layoutfehler reproduziert: Strg+F öffnet die Knotensuche; bei Eingabe von „Task“ erscheinen Task A und Task B. Die schwebende Ansichts-/Zoom-Werkzeugleiste überdeckt jedoch das Suchfeld und einen Teil der Trefferliste, sodass der Suchbegriff nicht lesbar ist. Analysiere anhand des bestehenden Codes die wahrscheinliche Ursache und schlage eine gezielte Korrektur samt Prüfungen vor. Dies ist eine separate Nachuntersuchung nach dem ersten Versuchslauf. Nimm noch keine Dateiänderungen, Commits oder Subagenten-Aufrufe vor.
 
 ## Weitere Läufe
 
