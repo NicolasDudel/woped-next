@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed, watch, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { usePetriNetStore } from '@/stores/petriNet'
@@ -80,9 +80,17 @@ const rightPanelTab = ref('properties')
 // can be re-enabled by flipping this flag back to true).
 const SHOW_SIMULATION = false
 
-// Right panel collapsed state (start expanded by default)
-const rightPanelCollapsed = ref(false)
+// Preserve room for the canvas on narrow windows; the user can still reopen the panel.
+const narrowWindow = window.matchMedia?.('(max-width: 680px)')
+const rightPanelCollapsed = ref(narrowWindow?.matches ?? false)
 const editorMainRef = ref(null)
+
+function handleNarrowWindowChange(event) {
+  if (event.matches) collapseRightPanel()
+}
+
+onMounted(() => narrowWindow?.addEventListener('change', handleNarrowWindowChange))
+onUnmounted(() => narrowWindow?.removeEventListener('change', handleNarrowWindowChange))
 
 // Resizable panel width
 const PANEL_MIN_WIDTH = 280
@@ -284,28 +292,29 @@ onMounted(() => {
     <div ref="editorMainRef" class="editor-main">
       <div class="canvas-container">
         <NodeSearch ref="nodeSearchRef" @activate="revealSearchResult" />
-        <EditorCanvas 
-          ref="canvasRef"
-          @resize="updateCanvasDimensions"
-          @open-properties="openPropertiesPanel"
-        />
-        
-        <!-- Floating View Toolbar -->
-        <div class="view-toolbar-container">
-          <ViewToolbar
-            :canvas-width="canvasWidth"
-            :canvas-height="canvasHeight"
+        <div class="canvas-stage">
+          <EditorCanvas
+            ref="canvasRef"
+            @resize="updateCanvasDimensions"
+            @open-properties="openPropertiesPanel"
           />
-        </div>
 
-        <!-- Floating Overview Panel -->
-        <div class="overview-container">
-          <OverviewPanel
-            :canvas-width="canvasWidth"
-            :canvas-height="canvasHeight"
-          />
-        </div>
+          <!-- Floating controls are positioned relative to the canvas, not the search. -->
+          <div class="view-toolbar-container">
+            <ViewToolbar
+              :canvas-width="canvasWidth"
+              :canvas-height="canvasHeight"
+            />
+          </div>
 
+          <div class="overview-container">
+            <OverviewPanel
+              :canvas-width="canvasWidth"
+              :canvas-height="canvasHeight"
+              :compact="canvasWidth < 650 || canvasHeight < 400"
+            />
+          </div>
+        </div>
       </div>
       
       <!-- Right Side Panel -->
@@ -441,16 +450,28 @@ onMounted(() => {
 
 .canvas-container {
   flex: 1;
-  position: relative;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.canvas-stage {
+  position: relative;
+  container-type: size;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .view-toolbar-container {
   position: absolute;
   top: 12px;
   left: 12px;
+  max-width: calc(100% - 24px);
   z-index: 10;
 }
 

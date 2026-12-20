@@ -194,7 +194,7 @@ defineExpose({ openSearch })
 }
 
 .search-results {
-  max-height: 120px;
+  max-height: min(120px, max(40px, calc(100vh - 480px)));
   overflow-y: auto;
   margin: 6px 0 0;
   padding: 0;
@@ -207,6 +207,11 @@ defineExpose({ openSearch })
   gap: 8px;
   width: 100%;
   text-align: left;
+}
+
+.result-btn > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .result-btn:hover,

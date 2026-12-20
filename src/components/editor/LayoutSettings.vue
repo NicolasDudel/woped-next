@@ -90,7 +90,7 @@ function applyLayout() {
 
 <style scoped>
 .layout-settings {
-  min-width: 220px;
+  min-width: 0;
 }
 
 .ls-header {

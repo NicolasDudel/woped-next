@@ -17,7 +17,14 @@ const props = defineProps({
     type: Number,
     default: 600,
   },
+  compact: {
+    type: Boolean,
+    default: false,
+  },
 })
+
+const compactExpanded = ref(false)
+watch(() => props.compact, () => { compactExpanded.value = false })
 
 const store = usePetriNetStore()
 const { places, transitions, operators, arcs, viewport } = storeToRefs(store)
@@ -257,10 +264,13 @@ watch(
 
 <template>
   <div class="overview-panel">
-    <div class="overview-header">
+    <button v-if="compact" type="button" class="overview-header overview-toggle" :aria-expanded="compactExpanded" @click="compactExpanded = !compactExpanded">
       <span>{{ $t('overview.title') }}</span>
-    </div>
+      <span aria-hidden="true">{{ compactExpanded ? '▾' : '▴' }}</span>
+    </button>
+    <div v-else class="overview-header">{{ $t('overview.title') }}</div>
     <canvas
+      v-show="!compact || compactExpanded"
       ref="canvasRef"
       :width="OVERVIEW_WIDTH"
       :height="OVERVIEW_HEIGHT"
@@ -291,6 +301,25 @@ watch(
   letter-spacing: 0.05em;
   background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+.overview-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.overview-toggle:hover {
+  background-color: var(--color-bg-tertiary);
 }
 
 .overview-canvas {

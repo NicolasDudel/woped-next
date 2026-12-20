@@ -3,6 +3,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { defineComponent, h, nextTick } from 'vue'
 import PetriNetEditor from '@/components/editor/PetriNetEditor.vue'
+import OverviewPanel from '@/components/editor/OverviewPanel.vue'
 import { i18n, setLocale } from '@/i18n'
 import { usePetriNetStore } from '@/stores/petriNet'
 import { useHelpStore } from '@/stores/help'
@@ -132,6 +133,68 @@ describe('node search in the editor', () => {
     editor.unmount()
     wrapper = undefined
     expect(key(document.body, 'f', { ctrlKey: true }).defaultPrevented).toBe(false)
+  })
+
+  it('keeps floating canvas controls inside the canvas stage when search and results resize it', async () => {
+    const store = usePetriNetStore()
+    store.addPlace({ x: 10, y: 20 }, 'Invoice')
+    const editor = mountEditor()
+    const container = editor.get('.canvas-container').element
+    const stage = editor.get('.canvas-stage').element
+    const search = editor.get('.node-search-container').element
+    const canvas = editor.get('.editor-canvas').element
+    const toolbar = editor.get('.view-toolbar-container').element
+    const overview = editor.get('.overview-container').element
+
+    expect(search.parentElement).toBe(container)
+    expect(stage.parentElement).toBe(container)
+    expect(canvas.parentElement).toBe(stage)
+    expect(toolbar.parentElement).toBe(stage)
+    expect(overview.parentElement).toBe(stage)
+
+    await openByButton(editor)
+    await editor.get('#node-search-input').setValue('invoice')
+    await settle()
+    expect(search.contains(editor.get('.search-results').element)).toBe(true)
+    expect(stage.contains(toolbar)).toBe(true)
+    await editor.get('button[aria-label="Close node search"]').trigger('click')
+    expect(editor.find('.search-results').exists()).toBe(false)
+    expect(stage.contains(canvas)).toBe(true)
+    expect(stage.contains(toolbar)).toBe(true)
+  })
+
+  it('collapses the side panel on narrow windows, allows reopening and removes the resize listener', async () => {
+    let onChange: ((event: { matches: boolean }) => void) | undefined
+    const addEventListener = vi.fn((_name, handler) => { onChange = handler })
+    const removeEventListener = vi.fn()
+    vi.spyOn(window, 'matchMedia').mockReturnValue({
+      matches: true, addEventListener, removeEventListener,
+    } as unknown as MediaQueryList)
+    const editor = mountEditor()
+    expect(editor.get('.right-panel').classes()).toContain('collapsed')
+    await editor.get('.expand-toggle.primary').trigger('click')
+    expect(editor.get('.right-panel').classes()).not.toContain('collapsed')
+    onChange?.({ matches: true })
+    await settle()
+    expect(editor.get('.right-panel').classes()).toContain('collapsed')
+    editor.unmount()
+    wrapper = undefined
+    expect(removeEventListener).toHaveBeenCalledWith('change', onChange)
+  })
+
+  it('makes the overview expandable in compact canvas space', async () => {
+    wrapper = mount(OverviewPanel, { props: { compact: true }, global: { plugins: [i18n] } })
+    const toggle = wrapper.get('.overview-toggle')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect((wrapper.get('canvas').element as HTMLElement).style.display).toBe('none')
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect((wrapper.get('canvas').element as HTMLElement).style.display).not.toBe('none')
+    await wrapper.setProps({ compact: false })
+    expect(wrapper.find('.overview-toggle').exists()).toBe(false)
+    expect((wrapper.get('canvas').element as HTMLElement).style.display).not.toBe('none')
+    await wrapper.setProps({ compact: true })
+    expect(wrapper.get('.overview-toggle').attributes('aria-expanded')).toBe('false')
   })
 
   it('does not intercept the shortcut in other editable controls', async () => {

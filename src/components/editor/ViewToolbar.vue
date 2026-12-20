@@ -179,7 +179,9 @@ function handleClickOutside(e) {
 
 <style scoped>
 .view-toolbar {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   padding: 6px 12px;
   background-color: var(--color-bg-secondary);
@@ -253,23 +255,20 @@ function handleClickOutside(e) {
   color: var(--color-text-muted);
 }
 
-/* Layout dropdown menu */
-.layout-dropdown {
-  position: relative;
-}
-
+/* Anchor the menu to the toolbar so it stays within a narrow canvas. */
 .layout-menu {
   position: absolute;
   top: 100%;
-  left: 0;
+  right: 0;
+  width: min(300px, 100%);
   margin-top: 4px;
   background-color: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   z-index: 100;
-  min-width: 220px;
-  overflow: hidden;
+  max-height: max(60px, min(45vh, calc(100cqh - 110px)));
+  overflow-y: auto;
 }
 
 .menu-header {
