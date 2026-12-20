@@ -3,7 +3,8 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath } from 'url'
 
 export default defineConfig({
-  plugins: [vue()],
+  // Public assets use absolute URLs; leave them untouched in component tests.
+  plugins: [vue({ template: { transformAssetUrls: { includeAbsolute: false } } })],
   test: {
     globals: true,
     environment: 'happy-dom',

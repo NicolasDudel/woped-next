@@ -145,7 +145,8 @@ export function useViewport() {
   }
 
   /**
-   * Center on a specific element
+   * Center on a specific element. The content layer rotates around the canvas
+   * center, so a point centered before rotation remains centered afterwards.
    */
   function centerOnElement(elementId: string, canvasWidth: number, canvasHeight: number) {
     const element = store.getElementById(elementId)

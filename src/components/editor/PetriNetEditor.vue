@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, computed, watch, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { usePetriNetStore } from '@/stores/petriNet'
@@ -10,6 +10,8 @@ import PropertiesPanel from './PropertiesPanel.vue'
 import ViewToolbar from './ViewToolbar.vue'
 import OverviewPanel from './OverviewPanel.vue'
 import BreadcrumbNav from './BreadcrumbNav.vue'
+import NodeSearch from './NodeSearch.vue'
+import { useViewport } from '@/composables/useViewport'
 import TokenGameControls from '@/components/token-game/TokenGameControls.vue'
 import AnalysisPanel from '@/components/analysis/AnalysisPanel.vue'
 import SimulationPanel from '@/components/simulation/SimulationPanel.vue'
@@ -26,6 +28,7 @@ const store = usePetriNetStore()
 const tokenGameStore = useTokenGameStore()
 const configStore = useConfigStore()
 const helpStore = useHelpStore()
+const { centerOnElement } = useViewport()
 const { isRunning: isTokenGameActive } = storeToRefs(tokenGameStore)
 
 // Auto-save
@@ -226,6 +229,16 @@ const canvasHeight = ref(600)
 
 // Update canvas dimensions when canvas ref is available
 const canvasRef = ref(null)
+const nodeSearchRef = ref(null)
+
+async function revealSearchResult(id) {
+  store.select(id)
+  // The result list can resize the canvas; measure after its DOM update.
+  await nextTick()
+  if (store.selectedIds.length !== 1 || store.selectedIds[0] !== id) return
+  updateCanvasDimensions()
+  centerOnElement(id, canvasWidth.value, canvasHeight.value)
+}
 
 function updateCanvasDimensions() {
   if (canvasRef.value) {
@@ -266,10 +279,11 @@ onMounted(() => {
     @dragleave="handleDragLeave"
     @drop="handleDrop"
   >
-    <EditorToolbar />
+    <EditorToolbar @open-search="nodeSearchRef?.openSearch()" />
     <BreadcrumbNav />
     <div ref="editorMainRef" class="editor-main">
       <div class="canvas-container">
+        <NodeSearch ref="nodeSearchRef" @activate="revealSearchResult" />
         <EditorCanvas 
           ref="canvasRef"
           @resize="updateCanvasDimensions"

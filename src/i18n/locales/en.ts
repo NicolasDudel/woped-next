@@ -130,6 +130,18 @@ export default {
     discord: 'Join our Discord community',
   },
 
+  nodeSearch: {
+    title: 'Find nodes',
+    placeholder: 'Name or ID',
+    position: '{current} of {total}',
+    noResults: 'No matching nodes',
+    previous: 'Previous result',
+    next: 'Next result',
+    close: 'Close node search',
+    place: 'Place',
+    transition: 'Transition',
+  },
+
   // Editor
   editor: {
     title: 'Petri Net Editor',

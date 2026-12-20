@@ -11,6 +11,7 @@ import OperatorAalstIcon from '@/components/editor/OperatorAalstIcon.vue'
 import { useHelpStore } from '@/stores/help'
 
 const { t } = useI18n()
+defineEmits(['open-search'])
 const store = usePetriNetStore()
 const configStore = useConfigStore()
 const helpStore = useHelpStore()
@@ -182,6 +183,17 @@ const zoomPercent = () => Math.round(viewport.value.scale * 100)
 
     <!-- File menu -->
     <FileMenu />
+
+    <button
+      type="button"
+      class="tool-btn"
+      :title="$t('nodeSearch.title')"
+      :aria-label="$t('nodeSearch.title')"
+      @click="$emit('open-search')"
+    >
+      <span class="tool-icon" aria-hidden="true">⌕</span>
+      <span class="tool-label">{{ $t('nodeSearch.title') }}</span>
+    </button>
 
     <!-- Separator -->
     <div class="toolbar-separator"></div>

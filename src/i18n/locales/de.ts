@@ -130,6 +130,18 @@ export default {
     discord: 'Unserer Discord-Community beitreten',
   },
 
+  nodeSearch: {
+    title: 'Knoten suchen',
+    placeholder: 'Name oder ID',
+    position: '{current} von {total}',
+    noResults: 'Keine passenden Knoten',
+    previous: 'Vorheriger Treffer',
+    next: 'Nächster Treffer',
+    close: 'Knotensuche schließen',
+    place: 'Stelle',
+    transition: 'Transition',
+  },
+
   // Editor
   editor: {
     title: 'Petri-Netz Editor',
