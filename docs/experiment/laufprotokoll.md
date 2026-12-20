@@ -52,6 +52,10 @@ Geplante gesonderte Nachricht an OpenCode, einmaliger zusätzlicher Modellaufruf
 
 > Bei der Browserprüfung von Commit 82048a1 wurde ein Layoutfehler reproduziert: Strg+F öffnet die Knotensuche; bei Eingabe von „Task“ erscheinen Task A und Task B. Die schwebende Ansichts-/Zoom-Werkzeugleiste überdeckt jedoch das Suchfeld und einen Teil der Trefferliste, sodass der Suchbegriff nicht lesbar ist. Analysiere anhand des bestehenden Codes die wahrscheinliche Ursache und schlage eine gezielte Korrektur samt Prüfungen vor. Dies ist eine separate Nachuntersuchung nach dem ersten Versuchslauf. Nimm noch keine Dateiänderungen, Commits oder Subagenten-Aufrufe vor.
 
+**Nachuntersuchung durchgeführt:** Eine separate OpenCode-`plan`-Sitzung `ses_d6b37b763ffegxGJyS7tBoBjlq` wurde mit `github-copilot/auto` gestartet; die Ausgabe zeigte `gpt-6-luna`. Zeitfelder: 20.12.2026 19:48:03,710 bis 19:48:36,037 Europe/Berlin, rund 32,3 Sekunden. Verbrauch und Kontingent für diesen Aufruf sind nicht separat bekannt. Die Sitzung meldete Erfolg; laut Ausgabe wurden weder Dateien geändert noch Subagenten eingesetzt.
+
+**Antwort von OpenCode, sinngemäß:** Die Suche belegt regulären Platz im Flexlayout; die Ansichtsleiste ist dagegen absolut relativ zum gesamten Canvas-Container positioniert und hat `z-index: 10`. Sie kann deshalb die Suche überlagern. Als mögliche Korrektur schlägt OpenCode einen höheren Stacking-Level für die geöffnete Suche vor, ohne sie aus dem regulären Layout zu nehmen. Vorgeschlagene Prüfung: echter Browser mit Suchfeld und Trefferliste, auch schmal und mit langer Liste, anschließend Projektprüfungen. Diese Ursache und der Lösungsvorschlag sind noch nicht durch eine Änderung und erneute Browserprüfung validiert. Die Anweisung betraf nur F1; F2 bleibt offen.
+
 ## Weitere Läufe
 
 Für jeden Lauf dieselben Felder ausfüllen. Den identischen Prompt, Setup-Commit, die Spezifikation und die Akzeptanztests verwenden. Abweichungen bei Harness, Modell und Umgebung benennen. Ergebnisse als Vergleich zweier Gesamtkonfigurationen interpretieren.
