@@ -1,0 +1,2 @@
+# Keep the experiment prompt byte-identical across platforms and checkouts.
+docs/experiment/startprompt.md text eol=lf
