@@ -9,7 +9,7 @@ Ein nachvollziehbarer KI-Entwicklungsablauf im Rahmen von Design Science Researc
 - Modell: `gpt-6.1-terra`, Aufwandsgrad `xhigh`; Laufzeit **12:45,85 Minuten** (aus OpenCode-Zeitdaten rekonstruiert).
 - Ergebnis: Knotensuche implementiert; Commit `82048a1`.
 - **Ja, OpenCode schrieb neue Tests:** Der Gesamtbestand stieg von **501 auf 512 bestandene Tests**. Dazu kamen zwei Testdateien für Suchlogik und Editorbedienung. Typprüfung und Build bestanden ebenfalls.
-- **Kontingent:** Der Nutzer stellte klar, dass der Screenshot die gesamte Nutzung zeigt: **208,2 von 20.000 Credits** (ca. 1,04 %), nicht den Verbrauch dieses Versuchs. Da kein Ausgangswert dokumentiert wurde, ist der Verbrauch des einzelnen Laufs und der Nacharbeit nicht bestimmbar.
+- **Kontingent:** Laut Nutzer wurden für den bisherigen Versuch insgesamt **208,2 Credits** verbraucht. Er nennt ein Kontingent von **200 Credits** und verwendet selbst einen anderen Tarif mit mehr Credits; sein Screenshot zeigt 208,2 von 20.000 Credits verbraucht. Die Zuordnung zum Versuch beruht auf seiner nachträglichen Angabe; Vorher-/Nachher-Werte und die Aufteilung auf Erstlauf und Nacharbeit sind nicht dokumentiert. Tarife und Freikontingente für eine spätere Übernahme separat prüfen.
 - Browserprüfung: Suche und Treffernavigation funktionierten im Beispielnetz. Zwei Probleme wurden gefunden: Die schwebende Werkzeugleiste verdeckte das Suchfeld; `Escape` schloss bei gleichzeitig offenem Einstellungsdialog die Suche im Hintergrund.
 
 ![Vorher: Die Werkzeugleiste verdeckt die Knotensuche](belege/suche-overlay-vor-nacharbeit.jpg)
