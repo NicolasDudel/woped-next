@@ -1,10 +1,11 @@
 # Knotensuche: Versuchsübersicht
 
-Dieses Verzeichnis kann zusammen mit dem gesamten Repository als Obsidian-Vault geöffnet werden. Einstieg: [[docs/experiment/README|Versuchsübersicht]]. Markdown funktioniert auch ohne Obsidian.
+Dieses Verzeichnis kann zusammen mit dem gesamten Repository als Obsidian-Vault geöffnet werden. Einstieg: [[docs/experiment/README|Versuchsübersicht]]. Die Dokumentation wurde als Markdown erstellt; Obsidian war installiert, wurde im Testlauf aber nicht aktiv verwendet oder evaluiert. Markdown funktioniert auch ohne Obsidian.
 
 - [[openspec/changes/node-search/proposal|Ziel und Umfang]] und [[openspec/changes/node-search/specs/node-search/spec|Spezifikation]]
 - [[docs/experiment/knotensuche-akzeptanz|Fester Akzeptanztest]] und [[docs/experiment/startprompt|Startprompt]]
 - [[docs/experiment/laufprotokoll|Laufprotokoll]]
+- [[docs/experiment/kurzfassung|Ergebnisse und Screenshots kompakt]]
 - [[AGENTS-reference|Vollständige Projektregeln]] und [[AGENTS|kurze AGENTS.md]]
 
 ## Versuchsdesign

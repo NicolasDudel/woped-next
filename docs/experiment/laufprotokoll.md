@@ -6,7 +6,7 @@ Die ausgefüllten Ergebnisse gehören in den separaten Branch `experiment/knoten
 
 - Anwendungscode: `2c64fa3462e901629e86f5e0977032e8273e0a6e`, am 20.12.2026 verglichen: lokaler HEAD, `origin/main` und `upstream/main` gleich.
 - Windows, Node.js 24.13.0, npm 11.21.1; Projekt-CI verwendet Node.js 22.
-- OpenCode 2.5.1; OpenSpec 2.4.1. OpenSpec initialisiert ohne toolgenerierte Skills (`--tools none`). Obsidian 1.15.1 ist installiert.
+- OpenCode 2.5.1; OpenSpec 2.4.1. OpenSpec initialisiert ohne toolgenerierte Skills (`--tools none`). Obsidian 1.15.1 wurde installiert und für die Markdown-Dokumentation vorgesehen, im Testlauf aber nicht aktiv verwendet oder evaluiert. Die Dokumentation liegt als Markdown vor und kann später in Obsidian geöffnet werden.
 - Copilot OAuth war hinterlegt. Zwei erfolgreiche Verbindungstests verwendeten Auto-Auswahl; angezeigt wurden `mai-code-2-flash` und `gpt-6-luna`. Die Smoke-Tests sind nicht der Feature-Lauf und verbrauchen gegebenenfalls Kontingent.
 - Baseline vor Feature-Lauf: `npm run typecheck` bestanden; `npm run test:run` 49 Testdateien/501 Tests bestanden; `npm run build` bestanden mit Vite-Warnungen zu Chunkgröße/dynamischem Import.
 - `npm ci` war durch gesperrte Dateien bei bereits laufendem Vite-Server blockiert. Danach `npm install --no-audit --no-fund --ignore-scripts` erfolgreich, mit Aufräumwarnungen zu gesperrten Dateien; Prüfungen oben liefen damit erfolgreich. Vor einem sauberen Installationsversuch den eigenen Dev-Server regulär beenden.
