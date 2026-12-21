@@ -9,6 +9,7 @@ Ein nachvollziehbarer KI-Entwicklungsablauf im Rahmen von Design Science Researc
 - Modell: `gpt-6.1-terra`, Aufwandsgrad `xhigh`; Laufzeit **12:45,85 Minuten** (aus OpenCode-Zeitdaten rekonstruiert).
 - Ergebnis: Knotensuche implementiert; Commit `82048a1`.
 - **Ja, OpenCode schrieb neue Tests:** Der Gesamtbestand stieg von **501 auf 512 bestandene Tests**. Dazu kamen zwei Testdateien für Suchlogik und Editorbedienung. Typprüfung und Build bestanden ebenfalls.
+- **Kontingent:** Nach Angabe des Nutzers verbrauchte der Versuch knapp 1 % seines Edu-Kontingents. Ein später vorgelegter Screenshot zeigt insgesamt **208,2 von 20.000 Credits** als verbraucht (ca. 1,04 %). Da kein Ausgangswert dokumentiert wurde, ist der genaue Verbrauch des einzelnen Laufs und der Nacharbeit daraus nicht unabhängig bestimmbar.
 - Browserprüfung: Suche und Treffernavigation funktionierten im Beispielnetz. Zwei Probleme wurden gefunden: Die schwebende Werkzeugleiste verdeckte das Suchfeld; `Escape` schloss bei gleichzeitig offenem Einstellungsdialog die Suche im Hintergrund.
 
 ![Vorher: Die Werkzeugleiste verdeckt die Knotensuche](belege/suche-overlay-vor-nacharbeit.jpg)
@@ -24,6 +25,6 @@ Ein nachvollziehbarer KI-Entwicklungsablauf im Rahmen von Design Science Researc
 
 ## Aussagekraft und offene Punkte
 
-Der erste Lauf demonstriert die Umsetzbarkeit des Stacks an diesem Feature. Die nachträgliche Korrektur ist getrennt vom ursprünglichen Ergebnis zu bewerten. Der vollständige manuelle Akzeptanztest und ein realer Browsertest mit mindestens 500 Knoten stehen noch aus; die 600-Knoten-Komponententests verwenden eine simulierte Umgebung. Der tatsächliche Copilot-Verbrauch und die vollständige menschliche Eingriffszeit wurden nicht erfasst. Eine zweite Gesamtkonfiguration wurde noch nicht verglichen.
+Der erste Lauf demonstriert die Umsetzbarkeit des Stacks an diesem Feature. Die nachträgliche Korrektur ist getrennt vom ursprünglichen Ergebnis zu bewerten. Der vollständige manuelle Akzeptanztest und ein realer Browsertest mit mindestens 500 Knoten stehen noch aus; die 600-Knoten-Komponententests verwenden eine simulierte Umgebung. Der genaue Verbrauch pro Lauf und die vollständige menschliche Eingriffszeit wurden nicht erfasst. Eine zweite Gesamtkonfiguration wurde noch nicht verglichen.
 
 [Ausführliches Laufprotokoll mit Belegen auf GitHub](https://github.com/NicolasDudel/woped-next/blob/experiment/knotensuche-ergebnisse/docs/experiment/laufprotokoll.md) · [Implementierungsbranch](https://github.com/NicolasDudel/woped-next/tree/experiment/knotensuche-opencode)
